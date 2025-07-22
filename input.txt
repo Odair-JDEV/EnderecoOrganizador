@@ -1,0 +1,144 @@
+INTERMICRO LTDA                            TOPSAPP SISTEMAS - (66)3211-0010 - 21/07/2025 15:10 - Pag 0001
+RELATORIO DE NIVEL DE SINAL                                                                                 	
+---------------------------------------------------------------------------------------------------------------------------------------
+DATA       SERVICO CLIENTE           USUARIO           CTO/PORTA       RX MEDIA TX MEDIA RX POWER  TX POWER PERFIL       
+=======================================================================================================================================
+                            BASE OLT UBA RAIO LASER
+=======================================================================================================================================
+SSID/OLT: 172.16.24.2                              	
+---------------------------------------------------------------------------------------------------------------------------------------
+PORTA: SLOT 11 PON 12                              	
+---------------------------------------------------------------------------------------------------------------------------------------
+21/07/2025 	134012  	ADRIANA CRISPIM D 	crispimdemoura@im 	/            	  -22,89 	    2,82 	  -23,09 	      2,86 	INTERNET                  	
+Avenida Hermes Bigonha                   	398        	PRA CIMA DO BAR DOS AMIGOS               	Lourical                                 	
+21/07/2025 	122700  	ADRIANO COSTA MED 	a.medina7@imicro. 	/            	  -23,44 	    2,60 	  -23,76 	      2,65 	INTERNET                  	
+Rua Sao Sebastiao                        	207        	RUA ABAIXO DA TORRE                      	Sao Sebastiao                            	
+21/07/2025 	138576  	AMARILDO MARQUES  	amarildomar.7@imi 	/            	  -22,17 	    2,53 	  -22,07 	      2,56 	INTERNET                  	
+Rua Nair Andrade                         	60         	RUA SEM SAIDA                            	Sao Sebastiao                            	
+21/07/2025 	71795   	ANA MARIA MEIRELE 	ana.meireles7@imi 	/            	  -21,73 	    1,39 	  -21,73 	      1,33 	INTERNET                  	
+ HERMES BIGONHA                          	405        	PERTO DO BAR DO AMIGOS                   	LOURICAL                                 	
+21/07/2025 	142012  	AURELIANO ROCHA M 	aurelianor.7@imic 	/            	  -22,92 	    3,57 	  -23,01 	      3,45 	INTERNET                  	
+Rua Nair Andrade                         	6          	NOME ANTIGO DA RUA SAO JORGE             	Sao Sebastiao                            	
+21/07/2025 	78824   	CARLOS ALEXANDRE  	c.lacerda7@imicro 	/            	  -21,36 	    2,98 	  -21,42 	      2,83 	INTERNET                  	
+RUA SAO SEBASTIAO                        	200        	CASA VERDE NA RUA SEM SAIDA              	SAO SEBASTIAO                            	
+21/07/2025 	79507   	CARLOS EDUARDO HO 	carlos.onorio@imi 	/            	  -21,73 	    2,42 	  -21,80 	      2,45 	INTERNET                  	
+RUA IRMA DULCE                           	365        	ultima rua do bairro/ casa com cerca com 	SAO SEBASTIAO                            	
+21/07/2025 	68817   	CARLOS ROBERTO RO 	carlos.romao7@imi 	/            	  -22,05 	    2,60 	  -22,14 	      2,65 	INTERNET                  	
+ Rua Sao Sebastiao                       	215        	CASA DE BAIXO - PERTO DO ALEMAO CARROCEI 	Sao Sebastiao                            	
+21/07/2025 	131416  	CLAUDIA MORAIS DA 	claudia.silva7@im 	/            	    0,00 	    0,00 	    0,00 	      0,00 	INTERNET                  	
+Rua Sao Jorge                            	92 A       	                                         	Sao Sebastiao                            	
+21/07/2025 	122222  	CLAUDIO ALVES DA  	c.alves@imicro.co 	/            	  -22,72 	    2,61 	  -22,75 	      2,47 	INTERNET                  	
+Rua Sao Sebastiao                        	145 B      	PERTO DO BAR DO PRETO EM FRENTE AO SABOR 	Sao Sebastiao                            	
+21/07/2025 	81166   	CLENILDO SOARES D 	clenildo.s7@imicr 	/            	  -22,26 	    2,80 	  -22,07 	      2,86 	INTERNET                  	
+ RUA NAIR ANDRADE                        	72         	CASA-PROXIMO AO BAR DOS AMIGOS           	SAO SEBASTIAO                            	
+21/07/2025 	79045   	CONCEICAO APARECI 	conc.silva7@imicr 	/            	  -21,93 	    1,69 	  -22,00 	      1,69 	INTERNET                  	
+ Rua Sao Sebastiao                       	309        	CASA QUASE NO FINAL DA RUA               	Sao Sebastiao                            	
+21/07/2025 	105571  	EDIVALDO RIBEIRO  	edivaldo.r@imicro 	/            	  -16,29 	    1,32 	  -24,43 	      2,08 	INTERNET                  	
+Rua Sao Sebastiao                        	205        	CASA-RUA DA LANCHONETE SABOR DE MINAS    	Sao Sebastiao                            	
+21/07/2025 	67001   	ELAINE CRISTINA V 	elaine.cvv@imicro 	/            	  -21,24 	    1,98 	  -21,42 	      2,13 	INTERNET                  	
+ Rua Sao Sebastiao                       	375        	FINAL DA RUA                             	Sao Sebastiao                            	
+21/07/2025 	105660  	ELINA CICONHA     	elinaciconha@imic 	/            	  -21,95 	    2,89 	  -21,93 	      2,85 	INTERNET                  	
+ RUA NAIR ANDRADE                        	20         	ATRAS DO CORPO DE BOMBEIRO- NA RUA DE PE 	Sao Sebastiao                            	
+21/07/2025 	138327  	FLAVIO FERNANDO M 	flavio.magalhaes@ 	/            	  -23,56 	    1,34 	  -23,66 	      1,33 	INTERNET                  	
+Rua Irma Dulce                           	96         	                                         	Sao Sebastiao                            	
+21/07/2025 	138212  	GILMAR LOPES FERR 	gilmarlopes@imicr 	/            	  -23,44 	    2,86 	  -23,37 	      2,91 	INTERNET                  	
+Rua Sao Sebastiao                        	144        	                                         	Sao Sebastiao                            	
+21/07/2025 	55441   	HELIA BISPO DE BE 	helia7@imicro.com 	/            	  -23,06 	    2,58 	  -23,18 	      2,45 	INTERNET                  	
+ Rua Sao Sebastiao                       	144        	EM FRENTE A LANCHONETE SABOR DE MINAS    	Sao Sebastiao                            	
+21/07/2025 	108618  	HELIO GERMANO DA  	heliogermano@imic 	/            	  -21,93 	    2,64 	  -21,93 	      2,65 	INTERNET                  	
+Rua Sao Sebastiao                        	245        	CASA-RUA QUE VAI PARA A TORRE            	Sao Sebastiao                            	
+21/07/2025 	133996  	HELIO GERMANO DA  	helio.germano7@im 	/            	  -22,34 	    2,47 	  -22,44 	      2,06 	INTERNET                  	
+Rua Sao Sebastiao                        	131        	UMA RUA ABAIXO DA TORRE, NA RUA DA LANCH 	Sao Sebastiao                            	
+21/07/2025 	106549  	HIGOR MEDEIROS DA 	higor.c7@imicro.c 	/            	  -24,72 	    2,04 	  -24,81 	      2,01 	INTERNET                  	
+SAO SEBASTIAO                            	240        	 Pra cima da lanchonete sabor de minas   	SAO SEBASTIAO                            	
+21/07/2025 	129417  	IASMINE RODRIGUES 	iasmine.rm7@imicr 	/            	    0,00 	    0,00 	    0,00 	      0,00 	INTERNET                  	
+Rua Irma Dulce                           	86         	MORRO DO BOREL SAO SEBASTIAO             	Sao Sebastiao                            	
+21/07/2025 	139571  	IRENE APARECIDA D 	ireneaparecida@im 	/            	  -15,61 	    1,11 	  -23,46 	      1,69 	INTERNET                  	
+Rua Sao Sebastiao                        	6          	BAIRRO SAO SEBASTIAO                     	Sao Sebastiao                            	
+21/07/2025 	129491  	JANIO CARLOS MIRA 	janioc@imicro.com 	/            	    0,00 	    0,00 	    0,00 	      0,00 	INTERNET                  	
+Rua Sao Sebastiao                        	241        	ANTEPENULTIMA CASA BAR DOS AMIGOS DO PRE 	Sao Sebastiao                            	
+21/07/2025 	103961  	JAQUELINE FELICIA 	j.tomaz7@imicro.c 	/            	  -23,43 	    2,68 	  -23,66 	      2,69 	INTERNET                  	
+ Rua Sao Sebastiao                       	149        	                                         	Sao Sebastiao                            	
+21/07/2025 	141528  	JAQUELINY SOARES  	jaqueliny.7@imicr 	/            	  -23,01 	    1,99 	  -23,18 	      1,93 	INTERNET                  	
+Rua Sao Sebastiao                        	132 FUNDOS 	NO MORRO PERTO DO BAR DO PRETO           	Sao Sebastiao                            	
+21/07/2025 	55979   	JOANA D ARC DO NA 	joana.nascimento7 	/            	  -20,80 	    1,85 	  -20,91 	      1,98 	INTERNET                  	
+ Rua Irma Dulce                          	416        	PRA CIMA DO BAR DO PRETO                 	Sao Sebastiao                            	
+21/07/2025 	60169   	JOSE DO CARMO DE  	j.carmodepaulo@im 	/            	  -23,12 	    3,55 	  -23,18 	      3,53 	INTERNET                  	
+ Rua Sao Sebastiao                       	41         	PERTO DA LANCHONETE SABOR DE MINAS       	Sao Sebastiao                            	
+21/07/2025 	122886  	JOSE GOMES        	jose.gomes77@imic 	/            	  -20,95 	    1,77 	  -21,02 	      1,78 	INTERNET                  	
+Rua Sao Sebastiao                        	191        	DEPOIS DA MERCEARIA DO PRETO             	Sao Sebastiao                            	
+21/07/2025 	132673  	JOSIANE APARECIDA 	josiane.af@imicro 	/            	  -22,52 	    2,69 	  -22,67 	      2,53 	INTERNET                  	
+Rua dos Vicentinos                       	364        	                                         	Sao Sebastiao                            	
+21/07/2025 	122922  	JULIANA VITORIO D 	juliana.vit7@imic 	/            	  -24,55 	    2,41 	  -24,68 	      2,41 	INTERNET                  	
+Rua Sao Sebastiao                        	 41        	CASA DO FUNDO- PERTO DA LANCHONETE SABOR 	Sao Sebastiao                            	
+21/07/2025 	150408  	JULIO XISTO ALVES 	julioxit.7@imicro 	/            	  -23,09 	    2,69 	  -23,09 	      2,79 	INTERNET                  	
+Rua Nair Andrade                         	10         	RUA DE CIMA DO CORPO DE BOMBEIROS        	Sao Sebastiao                            	
+21/07/2025 	130200  	LUCAS VENANCIO DE 	lucas.venancio7@i 	/            	  -17,59 	    1,49 	  -17,61 	      1,54 	INTERNET                  	
+Rua Nair Andrade                         	235        	PROXIMO AO BAR DOS AMIGOS, CASA COM PORT 	Sao Sebastiao                            	
+21/07/2025 	106004  	MAICON EDUARDO GU 	maiconeduardo@imi 	/            	  -25,37 	    2,77 	  -25,52 	      2,80 	INTERNET                  	
+ Rua Irma Dulce                          	30         	BECO DA PARE                             	Sao Sebastiao                            	
+
+INTERMICRO LTDA                            TOPSAPP SISTEMAS - (66)3211-0010 - 21/07/2025 15:10 - Pag 0002
+RELATORIO DE NIVEL DE SINAL                                                                                 	
+---------------------------------------------------------------------------------------------------------------------------------------
+DATA       SERVICO CLIENTE           USUARIO           CTO/PORTA       RX MEDIA TX MEDIA RX POWER  TX POWER PERFIL       
+=======================================================================================================================================
+21/07/2025 	137019  	MARCELO DA COSTA  	m.costaabreu@imic 	/            	  -23,87 	    1,71 	  -23,76 	      1,71 	INTERNET                  	
+Rua Fernando Soares Estevao              	135        	                                         	Sao Sebastiao                            	
+21/07/2025 	67023   	MARCO ANTONIO BAR 	mrco.antonio7@imi 	/            	    0,00 	    0,00 	    0,00 	      0,00 	INTERNET                  	
+Avenida Hermes Bigonha                   	407        	ALTO DO LOURICAL                         	Lourical                                 	
+21/07/2025 	120428  	MARIA APARECIDA D 	maria.apv7@imicro 	/            	  -21,61 	    1,64 	  -21,67 	      1,69 	INTERNET                  	
+Rua dos Vicentinos                       	374        	EM CIMA DA RUA DO PRETO                  	Sao Sebastiao                            	
+21/07/2025 	106499  	MARIA APARECIDA D 	map.delourdes@imi 	/            	  -21,98 	    2,73 	  -22,14 	      2,81 	INTERNET                  	
+ Rua dos Vicentinos                      	230        	FALAR COM PAR MAE DO ARLAO               	Sao Sebastiao                            	
+21/07/2025 	161886  	MARIA CELIA DA SI 	mariacee.7@imicro 	/            	  -22,62 	    2,39 	  -22,75 	      2,39 	INTERNET                  	
+RUA SAO SEBASTIAO                        	280        	Ultima rua subida para torre casa de cim 	SAO SEBASTIAO                            	
+21/07/2025 	119029  	MARIA DE FATIMA A 	mari.fa7@imicro.c 	/            	  -24,81 	    2,62 	  -24,94 	      2,70 	INTERNET                  	
+Avenida Hermes Bigonha                   	402        	MERCEARIA DOS AMIGOS                     	Lourical                                 	
+21/07/2025 	137562  	MAURO LUCIO DE SO 	mauro.lucio7@imic 	/            	  -21,89 	    2,58 	  -22,07 	      2,50 	INTERNET                  	
+Rua Irma Dulce                           	92         	FUNDOS                                   	Sao Sebastiao                            	
+21/07/2025 	128020  	NAHOTU NOLASCO MA 	nahotu.nolasco7@i 	/            	  -23,50 	    2,69 	  -23,27 	      2,63 	INTERNET                  	
+Rua Sao Sebastiao                        	200        	FINAL DA RUA                             	Sao Sebastiao                            	
+21/07/2025 	115179  	NATHALIA DE SOUZA 	nathalia.ds7@imic 	/            	  -18,19 	    2,70 	  -18,29 	      2,39 	INTERNET                  	
+Rua Nair Andrade                         	235        	PONTO DE REFERENCIA: PERTO DO BAR DOS AM 	Sao Sebastiao                            	
+21/07/2025 	133191  	NICOLY ELIZABETH  	nicolyzi.7@imicro 	/            	  -21,61 	    1,89 	  -21,61 	      1,90 	INTERNET                  	
+Rua Nair Andrade                         	72         	EM FRENTE AO VIRADOURO (RUA DE PEDRA)    	Sao Sebastiao                            	
+21/07/2025 	110851  	PAULO SERGIO GASP 	paulo.gaspa7@imic 	/            	  -22,44 	    1,99 	  -22,44 	      1,99 	INTERNET                  	
+Avenida Hermes Bigonha                   	300        	CASA-PERTO DO ANTIGO BAR DO PRETO        	Lourical                                 	
+21/07/2025 	109259  	RAGNO PEREIRA DE  	ragno@imicro.com. 	/            	  -21,61 	    2,59 	  -21,80 	      2,55 	INTERNET                  	
+ Rua Irma Dulce                          	92         	CASA, ALTO DO SAO SEBASTIAO              	Sao Sebastiao                            	
+21/07/2025 	104343  	RANULPHO RIBEIRO  	ranulpho@imicro.c 	/            	  -24,03 	    2,14 	  -24,55 	      2,27 	INTERNET                  	
+ Rua Sao Sebastiao                       	87         	EM FRENTE LANCHONETE                     	Sao Sebastiao                            	
+21/07/2025 	117751  	RODRIGO MAURICIO  	rodrigo.mb@imicro 	/            	  -21,73 	    2,30 	  -21,67 	      2,29 	INTERNET                  	
+Rua dos Vicentinos                       	326        	BOREL PARTE ALTA                         	Sao Sebastiao                            	
+21/07/2025 	140336  	ROMERITO CARLOS A 	romerito.c@imicro 	/            	  -23,27 	    2,61 	  -23,27 	      2,73 	INTERNET                  	
+Rua Sao Sebastiao                        	286        	                                         	Sao Sebastiao                            	
+21/07/2025 	136245  	RONALDO ADRIANO M 	ro.maciel@imicro. 	/            	  -23,83 	    1,74 	  -24,43 	      1,77 	INTERNET                  	
+Rua dos Vicentinos                       	326        	MERCEARIA DOS AMIGOS NA SUBIDA DA RUA    	Sao Sebastiao                            	
+21/07/2025 	108386  	RONALDO DOMINGOS  	ronaldodomingos@i 	/            	  -22,62 	    2,32 	  -22,59 	      2,26 	INTERNET                  	
+Rua Sao Sebastiao                        	140        	CASA-PERTO DO SABOR DE MINAS             	Sao Sebastiao                            	
+21/07/2025 	66077   	TATIANA PINHEIRO  	taty.pinheiro7@im 	/            	  -19,45 	    2,66 	  -19,54 	      2,68 	INTERNET                  	
+ Rua dos Vicentinos                      	415        	CASA -PRA CIMA DO BAR DO PRETO           	Sao Sebastiao                            	
+21/07/2025 	105232  	TEREZINHA DOS SAN 	terezinha.sd@imic 	/            	  -22,22 	    2,92 	  -22,29 	      2,94 	INTERNET                  	
+ RUA SAO SEBASTIAO                       	280        	CASA C-SUBINDO PARA RUA DA TORRE         	Sao Sebastiao                            	
+21/07/2025 	125392  	VAGNER REIS DE FR 	vagnerf@imicro.co 	/            	  -21,21 	    2,66 	  -21,30 	      2,59 	INTERNET                  	
+Rua dos Vicentinos                       	350        	                                         	Sao Sebastiao                            	
+21/07/2025 	79011   	VALTER JOSE DOS S 	thiago.bento@imic 	/            	  -19,90 	    2,83 	  -19,95 	      2,84 	INTERNET                  	
+ RUA SAO JORGE                           	181        	                                         	Sao Sebastiao                            	
+21/07/2025 	137875  	VERA ALFREDO      	adelina.7@imicro. 	/            	    0,00 	    0,00 	    0,00 	      0,00 	INTERNET                  	
+Rua dos Vicentinos                       	350        	SUBINDO PERTO DO BAR DO PRETO            	Sao Sebastiao                            	
+21/07/2025 	105857  	VERA GONCALVES DE 	vera.ara7@imicro. 	/            	  -21,98 	    2,47 	  -22,00 	      2,44 	INTERNET                  	
+ RUA SAO SEBASTIAO                       	200        	ULTIMA RUA DA PARTE ALTA- CASA VERDE     	Sao Sebastiao                            	
+21/07/2025 	116133  	VICTOR SILVA DA C 	victor.cruz@imicr 	/            	  -22,05 	    3,15 	  -22,14 	      3,03 	INTERNET                  	
+Rua Sao Sebastiao                        	215        	RUA DA LANCHONETE SABOR DE MINAS         	Sao Sebastiao                            	
+21/07/2025 	148447  	WALDEYR CANDIDO D 	waldeyr.7@imicro. 	/            	  -22,39 	    2,25 	  -22,59 	      1,62 	INTERNET                  	
+Rua Irma Dulce                           	417        	Pra cima do bar do Preto em frente a um  	Sao Sebastiao                            	
+---------------------------------------------------------------------------------------------------------------------------------------
+CLIENTES NA PORTA SLOT 11 PON 12: 59         	
+---------------------------------------------------------------------------------------------------------------------------------------
+CLIENTES NO SSID/OLT 172.16.24.2: 59         	
+=======================================================================================================================================
+                    CLIENTES NA BASE OLT UBA RAIO LASER: 59
+=======================================================================================================================================
+TOTAL DE CLIENTES: 59         	
+---------------------------------------------------------------------------------------------------------------------------------------

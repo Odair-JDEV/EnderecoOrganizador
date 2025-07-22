@@ -1,0 +1,590 @@
+CLIENTE: CLAUDIA MORAIS DA
+Rua Sao Jorge-92
+BAIRRO:Sao Sebastiao 
+REFERENCIA: A
+
+PPOE: claudia.silva7@im
+COD/SERVIÇO:131416
+SINAL HST: 0,00|0,00|0,00|0,00
+
+--------------------------------------
+CLIENTE: IASMINE RODRIGUES
+Rua Irma Dulce-86
+BAIRRO:	Sao Sebastiao
+REFERENCIA:DO BOREL SAO SEBASTIAO
+
+PPOE: iasmine.rm7@imicr
+COD/SERVIÇO:129417
+SINAL HST: 0,00|0,00|0,00|0,00
+
+--------------------------------------
+CLIENTE: JANIO CARLOS MIRA
+Rua Sao Sebastiao-241
+BAIRRO:	Sao Sebastiao
+REFERENCIA:CASA BAR DOS AMIGOS DO PRE
+
+PPOE: janioc@imicro.com
+COD/SERVIÇO:129491
+SINAL HST: 0,00|0,00|0,00|0,00
+
+--------------------------------------
+CLIENTE: MARCO ANTONIO BAR
+Avenida Hermes Bigonha-407
+BAIRRO:	Lourical
+REFERENCIA:DO LOURICAL
+
+PPOE: mrco.antonio7@imi
+COD/SERVIÇO:67023
+SINAL HST: 0,00|0,00|0,00|0,00
+
+--------------------------------------
+CLIENTE: VERA ALFREDO
+Rua dos Vicentinos-350
+BAIRRO:	Sao Sebastiao
+REFERENCIA:PERTO DO BAR DO PRETO
+
+PPOE: adelina.7@imicro.
+COD/SERVIÇO:137875
+SINAL HST: 0,00|0,00|0,00|0,00
+
+--------------------------------------
+CLIENTE: MAICON EDUARDO GU
+Rua Irma Dulce-30
+BAIRRO:	Sao Sebastiao
+REFERENCIA:DA PARE
+
+PPOE: maiconeduardo@imi
+COD/SERVIÇO:106004
+SINAL HST: -25,37|2,77|-25,52|2,80
+
+--------------------------------------
+CLIENTE: MARIA DE FATIMA A
+Avenida Hermes Bigonha-402
+BAIRRO:	Lourical
+REFERENCIA:DOS AMIGOS
+
+PPOE: mari.fa7@imicro.c
+COD/SERVIÇO:119029
+SINAL HST: -24,81|2,62|-24,94|2,70
+
+--------------------------------------
+CLIENTE: JULIANA VITORIO D
+Rua Sao Sebastiao-41
+BAIRRO:	Sao Sebastiao
+REFERENCIA:DO FUNDO- PERTO DA LANCHONETE SABOR
+
+PPOE: juliana.vit7@imic
+COD/SERVIÇO:122922
+SINAL HST: -24,55|2,41|-24,68|2,41
+
+--------------------------------------
+CLIENTE: HIGOR MEDEIROS DA
+SAO SEBASTIAO-240
+BAIRRO: Pra
+REFERENCIA: cima da lanchonete sabor de minas   	SAO SEBASTIAO
+
+PPOE: higor.c7@imicro.c
+COD/SERVIÇO:106549
+SINAL HST: -24,72|2,04|-24,81|2,01
+
+--------------------------------------
+CLIENTE: JOSE DO CARMO DE
+Rua Sao Sebastiao-41
+BAIRRO:	Sao Sebastiao
+REFERENCIA:DA LANCHONETE SABOR DE MINAS
+
+PPOE: j.carmodepaulo@im
+COD/SERVIÇO:60169
+SINAL HST: -23,12|3,55|-23,18|3,53
+
+--------------------------------------
+CLIENTE: RANULPHO RIBEIRO
+Rua Sao Sebastiao-87
+BAIRRO:	Sao Sebastiao
+REFERENCIA:FRENTE LANCHONETE
+
+PPOE: ranulpho@imicro.c
+COD/SERVIÇO:104343
+SINAL HST: -24,03|2,14|-24,55|2,27
+
+--------------------------------------
+CLIENTE: AURELIANO ROCHA M
+Rua Nair Andrade-6
+BAIRRO:	Sao Sebastiao
+REFERENCIA:ANTIGO DA RUA SAO JORGE
+
+PPOE: aurelianor.7@imic
+COD/SERVIÇO:142012
+SINAL HST: -22,92|3,57|-23,01|3,45
+
+--------------------------------------
+CLIENTE: GILMAR LOPES FERR
+Rua Sao Sebastiao-144
+BAIRRO:	Sebastiao
+REFERENCIA:
+
+PPOE: gilmarlopes@imicr
+COD/SERVIÇO:138212
+SINAL HST: -23,44|2,86|-23,37|2,91
+
+--------------------------------------
+CLIENTE: JAQUELINE FELICIA
+Rua Sao Sebastiao-149
+BAIRRO:	Sebastiao
+REFERENCIA:
+
+PPOE: j.tomaz7@imicro.c
+COD/SERVIÇO:103961
+SINAL HST: -23,43|2,68|-23,66|2,69
+
+--------------------------------------
+CLIENTE: ADRIANO COSTA MED
+Rua Sao Sebastiao-207
+BAIRRO:	Sao Sebastiao
+REFERENCIA:ABAIXO DA TORRE
+
+PPOE: a.medina7@imicro.
+COD/SERVIÇO:122700
+SINAL HST: -23,44|2,60|-23,76|2,65
+
+--------------------------------------
+CLIENTE: NAHOTU NOLASCO MA
+Rua Sao Sebastiao-200
+BAIRRO:	Sao Sebastiao
+REFERENCIA:DA RUA
+
+PPOE: nahotu.nolasco7@i
+COD/SERVIÇO:128020
+SINAL HST: -23,50|2,69|-23,27|2,63
+
+--------------------------------------
+CLIENTE: ROMERITO CARLOS A
+Rua Sao Sebastiao-286
+BAIRRO:	Sebastiao
+REFERENCIA:
+
+PPOE: romerito.c@imicro
+COD/SERVIÇO:140336
+SINAL HST: -23,27|2,61|-23,27|2,73
+
+--------------------------------------
+CLIENTE: RONALDO ADRIANO M
+Rua dos Vicentinos-326
+BAIRRO:	Sao Sebastiao
+REFERENCIA:DOS AMIGOS NA SUBIDA DA RUA
+
+PPOE: ro.maciel@imicro.
+COD/SERVIÇO:136245
+SINAL HST: -23,83|1,74|-24,43|1,77
+
+--------------------------------------
+CLIENTE: ADRIANA CRISPIM D
+Avenida Hermes Bigonha-398
+BAIRRO:	Lourical
+REFERENCIA:CIMA DO BAR DOS AMIGOS
+
+PPOE: crispimdemoura@im
+COD/SERVIÇO:134012
+SINAL HST: -22,89|2,82|-23,09|2,86
+
+--------------------------------------
+CLIENTE: JULIO XISTO ALVES
+Rua Nair Andrade-10
+BAIRRO:	Sao Sebastiao
+REFERENCIA:DE CIMA DO CORPO DE BOMBEIROS
+
+PPOE: julioxit.7@imicro
+COD/SERVIÇO:150408
+SINAL HST: -23,09|2,69|-23,09|2,79
+
+--------------------------------------
+CLIENTE: HELIA BISPO DE BE
+Rua Sao Sebastiao-144
+BAIRRO:	Sao Sebastiao
+REFERENCIA:FRENTE A LANCHONETE SABOR DE MINAS
+
+PPOE: helia7@imicro.com
+COD/SERVIÇO:55441
+SINAL HST: -23,06|2,58|-23,18|2,45
+
+--------------------------------------
+CLIENTE: MARCELO DA COSTA
+Rua Fernando Soares Estevao-135
+BAIRRO:	Sebastiao
+REFERENCIA:
+
+PPOE: m.costaabreu@imic
+COD/SERVIÇO:137019
+SINAL HST: -23,87|1,71|-23,76|1,71
+
+--------------------------------------
+CLIENTE: CLAUDIO ALVES DA
+Rua Sao Sebastiao-145
+BAIRRO:	Sao Sebastiao
+REFERENCIA:PERTO DO BAR DO PRETO EM FRENTE AO SABOR
+
+PPOE: c.alves@imicro.co
+COD/SERVIÇO:122222
+SINAL HST: -22,72|2,61|-22,75|2,47
+
+--------------------------------------
+CLIENTE: JOSIANE APARECIDA
+Rua dos Vicentinos-364
+BAIRRO:	Sebastiao
+REFERENCIA:
+
+PPOE: josiane.af@imicro
+COD/SERVIÇO:132673
+SINAL HST: -22,52|2,69|-22,67|2,53
+
+--------------------------------------
+CLIENTE: VICTOR SILVA DA C
+Rua Sao Sebastiao-215
+BAIRRO:	Sao Sebastiao
+REFERENCIA:DA LANCHONETE SABOR DE MINAS
+
+PPOE: victor.cruz@imicr
+COD/SERVIÇO:116133
+SINAL HST: -22,05|3,15|-22,14|3,03
+
+--------------------------------------
+CLIENTE: TEREZINHA DOS SAN
+RUA SAO SEBASTIAO-280
+BAIRRO:	Sao Sebastiao
+REFERENCIA:C-SUBINDO PARA RUA DA TORRE
+
+PPOE: terezinha.sd@imic
+COD/SERVIÇO:105232
+SINAL HST: -22,22|2,92|-22,29|2,94
+
+--------------------------------------
+CLIENTE: MARIA CELIA DA SI
+RUA SAO SEBASTIAO-280
+BAIRRO: Ultima
+REFERENCIA: rua subida para torre casa de cim 	SAO SEBASTIAO
+
+PPOE: mariacee.7@imicro
+COD/SERVIÇO:161886
+SINAL HST: -22,62|2,39|-22,75|2,39
+
+--------------------------------------
+CLIENTE: JAQUELINY SOARES
+Rua Sao Sebastiao-132
+BAIRRO:	Sao Sebastiao
+REFERENCIA:NO MORRO PERTO DO BAR DO PRETO
+
+PPOE: jaqueliny.7@imicr
+COD/SERVIÇO:141528
+SINAL HST: -23,01|1,99|-23,18|1,93
+
+--------------------------------------
+CLIENTE: CLENILDO SOARES D
+RUA NAIR ANDRADE-72
+BAIRRO: CASA-PROXIMO
+REFERENCIA: AO BAR DOS AMIGOS           	SAO SEBASTIAO
+
+PPOE: clenildo.s7@imicr
+COD/SERVIÇO:81166
+SINAL HST: -22,26|2,80|-22,07|2,86
+
+--------------------------------------
+CLIENTE: FLAVIO FERNANDO M
+Rua Irma Dulce-96
+BAIRRO:	Sebastiao
+REFERENCIA:
+
+PPOE: flavio.magalhaes@
+COD/SERVIÇO:138327
+SINAL HST: -23,56|1,34|-23,66|1,33
+
+--------------------------------------
+CLIENTE: RONALDO DOMINGOS
+Rua Sao Sebastiao-140
+BAIRRO:	Sao Sebastiao
+REFERENCIA:DO SABOR DE MINAS
+
+PPOE: ronaldodomingos@i
+COD/SERVIÇO:108386
+SINAL HST: -22,62|2,32|-22,59|2,26
+
+--------------------------------------
+CLIENTE: MARIA APARECIDA D
+Rua dos Vicentinos-230
+BAIRRO:	Sao Sebastiao
+REFERENCIA:COM PAR MAE DO ARLAO
+
+PPOE: map.delourdes@imi
+COD/SERVIÇO:106499
+SINAL HST: -21,98|2,73|-22,14|2,81
+
+--------------------------------------
+CLIENTE: ELINA CICONHA
+RUA NAIR ANDRADE-20
+BAIRRO:	Sao Sebastiao
+REFERENCIA:DO CORPO DE BOMBEIRO- NA RUA DE PE
+
+PPOE: elinaciconha@imic
+COD/SERVIÇO:105660
+SINAL HST: -21,95|2,89|-21,93|2,85
+
+--------------------------------------
+CLIENTE: CARLOS ROBERTO RO
+Rua Sao Sebastiao-215
+BAIRRO:	Sao Sebastiao
+REFERENCIA:DE BAIXO - PERTO DO ALEMAO CARROCEI
+
+PPOE: carlos.romao7@imi
+COD/SERVIÇO:68817
+SINAL HST: -22,05|2,60|-22,14|2,65
+
+--------------------------------------
+CLIENTE: AMARILDO MARQUES
+Rua Nair Andrade-60
+BAIRRO:	Sao Sebastiao
+REFERENCIA:SEM SAIDA
+
+PPOE: amarildomar.7@imi
+COD/SERVIÇO:138576
+SINAL HST: -22,17|2,53|-22,07|2,56
+
+--------------------------------------
+CLIENTE: HELIO GERMANO DA
+Rua Sao Sebastiao-131
+BAIRRO:	Sao Sebastiao
+REFERENCIA:RUA ABAIXO DA TORRE, NA RUA DA LANCH
+
+PPOE: helio.germano7@im
+COD/SERVIÇO:133996
+SINAL HST: -22,34|2,47|-22,44|2,06
+
+--------------------------------------
+CLIENTE: HELIO GERMANO DA
+Rua Sao Sebastiao-245
+BAIRRO:	Sao Sebastiao
+REFERENCIA:QUE VAI PARA A TORRE
+
+PPOE: heliogermano@imic
+COD/SERVIÇO:108618
+SINAL HST: -21,93|2,64|-21,93|2,65
+
+--------------------------------------
+CLIENTE: MAURO LUCIO DE SO
+Rua Irma Dulce-92
+BAIRRO:	Sao Sebastiao
+REFERENCIA:
+
+PPOE: mauro.lucio7@imic
+COD/SERVIÇO:137562
+SINAL HST: -21,89|2,58|-22,07|2,50
+
+--------------------------------------
+CLIENTE: VERA GONCALVES DE
+RUA SAO SEBASTIAO-200
+BAIRRO:	Sao Sebastiao
+REFERENCIA:RUA DA PARTE ALTA- CASA VERDE
+
+PPOE: vera.ara7@imicro.
+COD/SERVIÇO:105857
+SINAL HST: -21,98|2,47|-22,00|2,44
+
+--------------------------------------
+CLIENTE: PAULO SERGIO GASP
+Avenida Hermes Bigonha-300
+BAIRRO:	Lourical
+REFERENCIA:DO ANTIGO BAR DO PRETO
+
+PPOE: paulo.gaspa7@imic
+COD/SERVIÇO:110851
+SINAL HST: -22,44|1,99|-22,44|1,99
+
+--------------------------------------
+CLIENTE: WALDEYR CANDIDO D
+Rua Irma Dulce-417
+BAIRRO:	Sao Sebastiao
+REFERENCIA:cima do bar do Preto em frente a um
+
+PPOE: waldeyr.7@imicro.
+COD/SERVIÇO:148447
+SINAL HST: -22,39|2,25|-22,59|1,62
+
+--------------------------------------
+CLIENTE: CARLOS ALEXANDRE
+RUA SAO SEBASTIAO-200
+BAIRRO: CASA
+REFERENCIA: VERDE NA RUA SEM SAIDA              	SAO SEBASTIAO
+
+PPOE: c.lacerda7@imicro
+COD/SERVIÇO:78824
+SINAL HST: -21,36|2,98|-21,42|2,83
+
+--------------------------------------
+CLIENTE: RAGNO PEREIRA DE
+Rua Irma Dulce-92
+BAIRRO:	Sao Sebastiao
+REFERENCIA:ALTO DO SAO SEBASTIAO
+
+PPOE: ragno@imicro.com.
+COD/SERVIÇO:109259
+SINAL HST: -21,61|2,59|-21,80|2,55
+
+--------------------------------------
+CLIENTE: CARLOS EDUARDO HO
+RUA IRMA DULCE-365
+BAIRRO: ultima
+REFERENCIA: rua do bairro/ casa com cerca com 	SAO SEBASTIAO
+
+PPOE: carlos.onorio@imi
+COD/SERVIÇO:79507
+SINAL HST: -21,73|2,42|-21,80|2,45
+
+--------------------------------------
+CLIENTE: RODRIGO MAURICIO
+Rua dos Vicentinos-326
+BAIRRO:	Sao Sebastiao
+REFERENCIA:PARTE ALTA
+
+PPOE: rodrigo.mb@imicro
+COD/SERVIÇO:117751
+SINAL HST: -21,73|2,30|-21,67|2,29
+
+--------------------------------------
+CLIENTE: VAGNER REIS DE FR
+Rua dos Vicentinos-350
+BAIRRO:	Sebastiao
+REFERENCIA:
+
+PPOE: vagnerf@imicro.co
+COD/SERVIÇO:125392
+SINAL HST: -21,21|2,66|-21,30|2,59
+
+--------------------------------------
+CLIENTE: CONCEICAO APARECI
+Rua Sao Sebastiao-309
+BAIRRO:	Sao Sebastiao
+REFERENCIA:QUASE NO FINAL DA RUA
+
+PPOE: conc.silva7@imicr
+COD/SERVIÇO:79045
+SINAL HST: -21,93|1,69|-22,00|1,69
+
+--------------------------------------
+CLIENTE: NICOLY ELIZABETH
+Rua Nair Andrade-72
+BAIRRO:	Sao Sebastiao
+REFERENCIA:FRENTE AO VIRADOURO (RUA DE PEDRA)
+
+PPOE: nicolyzi.7@imicro
+COD/SERVIÇO:133191
+SINAL HST: -21,61|1,89|-21,61|1,90
+
+--------------------------------------
+CLIENTE: ELAINE CRISTINA V
+Rua Sao Sebastiao-375
+BAIRRO:	Sao Sebastiao
+REFERENCIA:DA RUA
+
+PPOE: elaine.cvv@imicro
+COD/SERVIÇO:67001
+SINAL HST: -21,24|1,98|-21,42|2,13
+
+--------------------------------------
+CLIENTE: MARIA APARECIDA D
+Rua dos Vicentinos-374
+BAIRRO:	Sao Sebastiao
+REFERENCIA:CIMA DA RUA DO PRETO
+
+PPOE: maria.apv7@imicro
+COD/SERVIÇO:120428
+SINAL HST: -21,61|1,64|-21,67|1,69
+
+--------------------------------------
+CLIENTE: ANA MARIA MEIRELE
+HERMES BIGONHA-405
+BAIRRO: PERTO
+REFERENCIA: DO BAR DO AMIGOS                   	LOURICAL
+
+PPOE: ana.meireles7@imi
+COD/SERVIÇO:71795
+SINAL HST: -21,73|1,39|-21,73|1,33
+
+--------------------------------------
+CLIENTE: JOANA D ARC DO NA
+Rua Irma Dulce-416
+BAIRRO:	Sao Sebastiao
+REFERENCIA:CIMA DO BAR DO PRETO
+
+PPOE: joana.nascimento7
+COD/SERVIÇO:55979
+SINAL HST: -20,80|1,85|-20,91|1,98
+
+--------------------------------------
+CLIENTE: JOSE GOMES
+Rua Sao Sebastiao-191
+BAIRRO:	Sao Sebastiao
+REFERENCIA:DA MERCEARIA DO PRETO
+
+PPOE: jose.gomes77@imic
+COD/SERVIÇO:122886
+SINAL HST: -20,95|1,77|-21,02|1,78
+
+--------------------------------------
+CLIENTE: VALTER JOSE DOS S
+RUA SAO JORGE-181
+BAIRRO:	Sebastiao
+REFERENCIA:
+
+PPOE: thiago.bento@imic
+COD/SERVIÇO:79011
+SINAL HST: -19,90|2,83|-19,95|2,84
+
+--------------------------------------
+CLIENTE: TATIANA PINHEIRO
+Rua dos Vicentinos-415
+BAIRRO:	Sao Sebastiao
+REFERENCIA:-PRA CIMA DO BAR DO PRETO
+
+PPOE: taty.pinheiro7@im
+COD/SERVIÇO:66077
+SINAL HST: -19,45|2,66|-19,54|2,68
+
+--------------------------------------
+CLIENTE: EDIVALDO RIBEIRO
+Rua Sao Sebastiao-205
+BAIRRO:	Sao Sebastiao
+REFERENCIA:DA LANCHONETE SABOR DE MINAS
+
+PPOE: edivaldo.r@imicro
+COD/SERVIÇO:105571
+SINAL HST: -16,29|1,32|-24,43|2,08
+
+--------------------------------------
+CLIENTE: IRENE APARECIDA D
+Rua Sao Sebastiao-6
+BAIRRO:	Sao Sebastiao
+REFERENCIA:SAO SEBASTIAO
+
+PPOE: ireneaparecida@im
+COD/SERVIÇO:139571
+SINAL HST: -15,61|1,11|-23,46|1,69
+
+--------------------------------------
+CLIENTE: NATHALIA DE SOUZA
+Rua Nair Andrade-235
+BAIRRO:	Sao Sebastiao
+REFERENCIA:DE REFERENCIA: PERTO DO BAR DOS AM
+
+PPOE: nathalia.ds7@imic
+COD/SERVIÇO:115179
+SINAL HST: -18,19|2,70|-18,29|2,39
+
+--------------------------------------
+CLIENTE: LUCAS VENANCIO DE
+Rua Nair Andrade-235
+BAIRRO:	Sao Sebastiao
+REFERENCIA:AO BAR DOS AMIGOS, CASA COM PORT
+
+PPOE: lucas.venancio7@i
+COD/SERVIÇO:130200
+SINAL HST: -17,59|1,49|-17,61|1,54
+
+--------------------------------------
