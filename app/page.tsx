@@ -2,11 +2,12 @@
 
 import { useState, type ChangeEvent } from "react"
 import Image from "next/image"
-import { FileText, Download, Copy } from "lucide-react"
+import { FileText, Download, Copy, Check } from "lucide-react"
 
 import Button from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { useToast } from "@/hooks/use-toast"
 
 interface ClientData {
@@ -26,6 +27,9 @@ export default function Home() {
   const [inputText, setInputText] = useState<string>("")
   const [outputText, setOutputText] = useState<string>("")
   const [fileName, setFileName] = useState<string>("")
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false)
+  const [statusText, setStatusText] = useState<string>("")
+  const [processedInitialData, setProcessedInitialData] = useState<ClientData[]>([])
   const { toast } = useToast()
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -56,10 +60,9 @@ export default function Home() {
     return a.rxMediaValue - b.rxMediaValue
   }
 
-  const processData = () => {
+  const processInitialData = (): ClientData[] => {
     if (!inputText) {
-      setOutputText("Por favor, carregue um arquivo TXT primeiro.")
-      return
+      return []
     }
 
     const lines = inputText.split("\n")
@@ -147,26 +150,165 @@ export default function Home() {
       }
     }
 
-    clientsData.sort(sortClients)
+    return clientsData.sort(sortClients)
+  }
 
-    const processedOutput: string[] = []
-    clientsData.forEach((client) => {
-      processedOutput.push(`CLIENTE: ${client.cliente}`)
-      processedOutput.push(`${client.ruaNumero}`)
-      processedOutput.push(`BAIRRO:${client.bairro}`)
-      processedOutput.push(`REFERENCIA:${client.referencia}`)
-      processedOutput.push(``)
-      processedOutput.push(`PPOE: ${client.ppoe}`)
-      processedOutput.push(`COD/SERVIÇO:${client.codServico}`)
-      processedOutput.push(`SINAL HST: ${client.sinalHst}`)
-      processedOutput.push(``)
-      processedOutput.push(`--------------------------------------`)
+  const openProcessModal = () => {
+    if (!inputText) {
+      toast({
+        title: "Erro",
+        description: "Por favor, carregue um arquivo TXT primeiro.",
+        variant: "destructive",
+      })
+      return
+    }
+
+    // Process initial data and save to memory
+    const initialData = processInitialData()
+
+    if (initialData.length === 0) {
+      toast({
+        title: "Erro",
+        description: "Não foi possível processar os dados do arquivo.",
+        variant: "destructive",
+      })
+      return
+    }
+
+    // Save processed data to memory
+    setProcessedInitialData(initialData)
+
+    // Generate initial organized output
+    const initialOutput: string[] = []
+    initialData.forEach((client) => {
+      initialOutput.push(`CLIENTE: ${client.cliente}`)
+      initialOutput.push(`${client.ruaNumero}`)
+      initialOutput.push(`BAIRRO:${client.bairro}`)
+      initialOutput.push(`REFERENCIA:${client.referencia}`)
+      initialOutput.push(``)
+      initialOutput.push(`PPOE: ${client.ppoe}`)
+      initialOutput.push(`COD/SERVIÇO:${client.codServico}`)
+      initialOutput.push(`SINAL HST: ${client.sinalHst}`)
+      initialOutput.push(``)
+      initialOutput.push(`--------------------------------------`)
     })
 
-    setOutputText(processedOutput.join("\n"))
+    setOutputText(initialOutput.join("\n"))
+
+    // Show minimal success notification with check icon
     toast({
-      title: "Processamento concluído",
-      description: "Os dados foram processados e organizados com sucesso.",
+      description: (
+        <div className="flex items-center gap-2">
+          <Check className="w-5 h-5 text-green-500" />
+          <span>Salvo na memória</span>
+        </div>
+      ),
+    })
+
+    setIsModalOpen(true)
+  }
+
+  const processCompleteData = () => {
+    if (!statusText.trim()) {
+      toast({
+        title: "Erro",
+        description: "Por favor, cole a lista de status primeiro.",
+        variant: "destructive",
+      })
+      return
+    }
+
+    if (processedInitialData.length === 0) {
+      toast({
+        title: "Erro",
+        description: "Dados iniciais não encontrados. Processe os dados primeiro.",
+        variant: "destructive",
+      })
+      return
+    }
+
+    // Parse the status data
+    const statusLines = statusText.split("\n")
+    const statusMap = new Map<string, string>()
+
+    statusLines.forEach((line) => {
+      const trimmedLine = line.trim()
+      if (trimmedLine.includes("LINK LOSS") || trimmedLine.includes("ON LINE") || trimmedLine.includes("OFF LINE")) {
+        const parts = trimmedLine.split(/\s+/)
+        let status = ""
+        let ppoe = ""
+
+        if (trimmedLine.includes("LINK LOSS")) {
+          status = "LINK LOSS"
+          ppoe = parts[2] // PPOE email
+        } else if (trimmedLine.includes("OFF LINE")) {
+          status = "OFF LINE"
+          ppoe = parts[2] // PPOE email
+        } else if (trimmedLine.includes("ON LINE")) {
+          status = "ON LINE"
+          ppoe = parts[2] // PPOE email
+        }
+
+        if (ppoe) {
+          statusMap.set(ppoe, status)
+        }
+      }
+    })
+
+    // Process each client from saved data and update signals based on status
+    const processedClients = processedInitialData.map((client) => {
+      const status = statusMap.get(client.ppoe)
+      let updatedSinalHst = client.sinalHst
+
+      if (status === "LINK LOSS" || status === "OFF LINE") {
+        // Keep first two values, set last two to 0,00
+        const sinalParts = client.sinalHst.split("|")
+        if (sinalParts.length >= 4) {
+          updatedSinalHst = `${sinalParts[0]}|${sinalParts[1]}|0,00|0,00`
+        }
+      }
+      // If ON LINE, keep original signal
+
+      return {
+        ...client,
+        sinalHst: updatedSinalHst,
+        hasZeroSignal: updatedSinalHst.includes("|0,00|0,00"),
+      }
+    })
+
+    // Sort clients: zero signals first, then by RX Media value
+    processedClients.sort((a, b) => {
+      if (a.hasZeroSignal && !b.hasZeroSignal) return -1
+      if (!a.hasZeroSignal && b.hasZeroSignal) return 1
+
+      // If both have same zero signal status, sort by RX Media value
+      const aRxMedia = parseSignalValue(a.sinalHst.split("|")[0] || "0")
+      const bRxMedia = parseSignalValue(b.sinalHst.split("|")[0] || "0")
+      return aRxMedia - bRxMedia
+    })
+
+    // Generate final output with status comparison applied
+    const finalOutput: string[] = []
+    processedClients.forEach((client) => {
+      finalOutput.push(`CLIENTE: ${client.cliente}`)
+      finalOutput.push(`${client.ruaNumero}`)
+      finalOutput.push(`BAIRRO:${client.bairro}`)
+      finalOutput.push(`REFERENCIA:${client.referencia}`)
+      finalOutput.push(``)
+      finalOutput.push(`PPOE: ${client.ppoe}`)
+      finalOutput.push(`COD/SERVIÇO:${client.codServico}`)
+      finalOutput.push(`SINAL HST: ${client.sinalHst}`)
+      finalOutput.push(``)
+      finalOutput.push(`--------------------------------------`)
+    })
+
+    setOutputText(finalOutput.join("\n"))
+    setIsModalOpen(false)
+    setStatusText("")
+
+    toast({
+      title: "Comparação concluída",
+      description: "Os dados foram processados com a comparação de status aplicada.",
     })
   }
 
@@ -226,12 +368,51 @@ export default function Home() {
                 cursor-pointer"
             />
             {fileName && <p className="text-sm text-white/80 text-center">Arquivo selecionado: {fileName}</p>}
-            <Button
-              onClick={processData}
-              className="w-full sm:w-auto bg-white/20 hover:bg-white/30 text-white font-bold py-3 px-8 rounded-lg transition-colors duration-200 shadow-md"
-            >
-              Processar e Organizar Dados
-            </Button>
+
+            <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+              <DialogTrigger asChild>
+                <Button
+                  onClick={openProcessModal}
+                  className="bg-white/20 hover:bg-white/30 text-white font-bold py-3 px-8 rounded-lg transition-colors duration-200 shadow-md"
+                >
+                  Processar e Organizar Dados
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl">
+                <DialogHeader>
+                  <DialogTitle className="text-white text-xl font-semibold">
+                    Cole a lista de status (LINK LOSS/ON LINE)
+                  </DialogTitle>
+                </DialogHeader>
+                <div className="space-y-4">
+                  <Textarea
+                    value={statusText}
+                    onChange={(e) => setStatusText(e.target.value)}
+                    rows={15}
+                    placeholder="Cole aqui a lista com status LINK LOSS/ON LINE/OFF LINE e PPOEs para comparação..."
+                    className="w-full font-mono text-sm bg-white/10 border border-white/30 text-white placeholder:text-white/60 focus:border-white/50 focus:ring-white/30"
+                  />
+                  <div className="flex justify-end gap-4">
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        setIsModalOpen(false)
+                        setStatusText("")
+                      }}
+                      className="bg-white/10 border-white/30 text-white hover:bg-white/20 hover:border-white/50"
+                    >
+                      Cancelar
+                    </Button>
+                    <Button
+                      onClick={processCompleteData}
+                      className="bg-white/20 hover:bg-white/30 text-white border-white/30"
+                    >
+                      Processar Dados
+                    </Button>
+                  </div>
+                </div>
+              </DialogContent>
+            </Dialog>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -246,12 +427,12 @@ export default function Home() {
               />
             </div>
             <div className="flex flex-col">
-              <h2 className="text-xl font-semibold text-white mb-3">Saída Organizada:</h2>
+              <h2 className="text-xl font-semibold text-white mb-3">Resultado Final:</h2>
               <Textarea
                 value={outputText}
                 readOnly
                 rows={15}
-                placeholder="O resultado processado e ordenado aparecerá aqui..."
+                placeholder="O resultado processado com status comparados aparecerá aqui..."
                 className="w-full font-mono text-sm bg-white/10 border border-white/20 rounded-lg shadow-inner p-4 text-white focus:ring-white/50 focus:border-white/50 transition-all duration-200 placeholder:text-white/60"
               />
               {outputText && (
@@ -260,13 +441,13 @@ export default function Home() {
                     onClick={downloadOutput}
                     className="bg-white/20 hover:bg-white/30 text-white font-bold py-2 px-6 rounded-lg transition-colors duration-200 shadow-md flex items-center gap-2"
                   >
-                    <Download className="w-5 h-5" /> Baixar Saída TXT
+                    <Download className="w-5 h-5" /> Baixar Resultado TXT
                   </Button>
                   <Button
                     onClick={copyOutput}
                     className="bg-white/20 hover:bg-white/30 text-white font-bold py-2 px-6 rounded-lg transition-colors duration-200 shadow-md flex items-center gap-2"
                   >
-                    <Copy className="w-5 h-5" /> Copiar Saída
+                    <Copy className="w-5 h-5" /> Copiar Resultado
                   </Button>
                 </div>
               )}
