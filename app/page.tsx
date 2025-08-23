@@ -603,7 +603,7 @@ export default function Home() {
           </div>
         </CardContent>
       </Card>
-      <footer className="mt-8 text-center text-white/80 text-sm">Desenvolvido por Odair.dev</footer>
+      <footer className="mt-8 text-center text-white/80 text-sm">Desenvolvido por Odair.dev v3</footer>
     </div>
   )
 }
