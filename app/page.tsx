@@ -21,6 +21,8 @@ interface ClientData {
   rxMediaValue: number
   isAllZeroSignal: boolean
   isThirdFourthZeroSignal: boolean
+  hasZeroSignal: boolean
+  hasThirdFourthZero: boolean
 }
 
 export default function Home() {
@@ -52,15 +54,148 @@ export default function Home() {
     return Number.parseFloat(value.replace(",", ".")) || 0
   }
 
-  const sortClients = (a: ClientData, b: ClientData): number => {
-    if (a.isAllZeroSignal && !b.isAllZeroSignal) return -1
-    if (!a.isAllZeroSignal && b.isAllZeroSignal) return 1
-    if (a.isThirdFourthZeroSignal && !b.isThirdFourthZeroSignal) return -1
-    if (!a.isThirdFourthZeroSignal && b.isThirdFourthZeroSignal) return 1
-    return a.rxMediaValue - b.rxMediaValue
+  const detectFileFormat = (text: string): "original" | "topsapp" => {
+    // Check for TOPSAPP format indicators
+    if (
+      text.includes("TOPSAPP SISTEMAS") ||
+      text.includes("RELATORIO DE NIVEL DE SINAL") ||
+      text.includes("RX MEDIA TX MEDIA RX POWER  TX POWER")
+    ) {
+      return "topsapp"
+    }
+    return "original"
   }
 
-  const processInitialData = (): ClientData[] => {
+  const parseTopsappFormat = (text: string): ClientData[] => {
+    const lines = text.split("\n")
+    const clientsData: ClientData[] = []
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim()
+
+      if (line.match(/^\d{2}\/\d{2}\/\d{4}/)) {
+        const dateMatch = line.match(/^(\d{2}\/\d{2}\/\d{4})\s+(\d+)\s+(.+)/)
+        if (!dateMatch) continue
+
+        const data = dateMatch[1]
+        const servico = dateMatch[2]
+        const restOfLine = dateMatch[3]
+
+        const emailMatch = restOfLine.match(/^(.+?)\s+(\S+@\S*)\s+/)
+        let cliente = ""
+        let ppoe = ""
+
+        if (emailMatch) {
+          cliente = emailMatch[1].trim()
+          ppoe = emailMatch[2].trim()
+        }
+
+        const signalMatch = line.match(/-?\d+,\d+\s+-?\d+,\d+\s+-?\d+,\d+\s+-?\d+,\d+/)
+        let rxMedia = "0,00",
+          txMedia = "0,00",
+          rxPower = "0,00",
+          txPower = "0,00"
+
+        if (signalMatch) {
+          const signalValues = signalMatch[0].trim().split(/\s+/)
+          if (signalValues.length >= 4) {
+            rxMedia = signalValues[0] || "0,00"
+            txMedia = signalValues[1] || "0,00"
+            rxPower = signalValues[2] || "0,00"
+            txPower = signalValues[3] || "0,00"
+          }
+        }
+
+        const incompleteDomainRegex =
+          /@$|@i$|@im$|@imi$|@imic$|@imicr$|@imicro$|@imicro\.$|@imicro\.c$|@imicro\.co$|@imicro\.com$|@imicro\.com\.$|@imicro\.com\.b$/
+        if (ppoe.match(incompleteDomainRegex)) {
+          ppoe = ppoe.replace(incompleteDomainRegex, "@imicro.com.br")
+        }
+
+        let ruaNumero = "",
+          referencia = "",
+          bairro = ""
+
+        if (i + 1 < lines.length) {
+          const addressLine = lines[i + 1].trim()
+          const addressParts = addressLine.split(/\s{2,}/)
+
+          if (addressParts.length >= 4) {
+            const street = addressParts[0].trim()
+            const number = addressParts[1].trim()
+            const reference = addressParts[2].trim()
+            const neighborhood = addressParts[3].trim()
+
+            ruaNumero = `${street}-${number}`
+            referencia = reference
+            bairro = neighborhood
+          } else if (addressParts.length === 3) {
+            const streetPart = addressParts[0].trim()
+            const reference = addressParts[1].trim()
+            const neighborhood = addressParts[2].trim()
+
+            const streetMatch = streetPart.match(/^(.+?)\s+(\d+)(.*)$/)
+            if (streetMatch) {
+              const street = streetMatch[1].trim()
+              const number = streetMatch[2]
+              const additional = streetMatch[3].trim()
+              ruaNumero = `${street}-${number}${additional ? " " + additional : ""}`
+            } else {
+              ruaNumero = streetPart
+            }
+
+            referencia = reference
+            bairro = neighborhood
+          }
+        }
+
+        if (referencia) {
+          referencia = referencia
+            .replace(/\s+/g, " ")
+            .replace(/[^\w\s-]/g, " ")
+            .replace(/\s+/g, " ")
+            .trim()
+            .toUpperCase()
+
+          const addressNumber = ruaNumero.match(/-(\d+)/)?.[1]
+          if (addressNumber && referencia.endsWith(addressNumber)) {
+            referencia = referencia.replace(new RegExp(`\\s*${addressNumber}$`), "").trim()
+          }
+        }
+
+        if (!referencia || referencia === "") {
+          referencia = ""
+        }
+
+        const sinalHst = `${rxMedia}|${txMedia}|${rxPower}|${txPower}`
+        const rxMediaValue = parseSignalValue(rxMedia)
+        const rxPowerValue = parseSignalValue(rxPower)
+        const txPowerValue = parseSignalValue(txPower)
+
+        const isAllZeroSignal = sinalHst === "0,00|0,00|0,00|0,00"
+        const isThirdFourthZeroSignal = rxPowerValue === 0 && txPowerValue === 0 && !isAllZeroSignal
+
+        clientsData.push({
+          cliente,
+          ruaNumero,
+          bairro,
+          referencia,
+          ppoe,
+          codServico: servico,
+          sinalHst,
+          rxMediaValue,
+          isAllZeroSignal,
+          isThirdFourthZeroSignal,
+          hasZeroSignal: false,
+          hasThirdFourthZero: false,
+        })
+      }
+    }
+
+    return clientsData.sort((a, b) => a.rxMediaValue - b.rxMediaValue)
+  }
+
+  const parseOriginalFormat = (): ClientData[] => {
     if (!inputText) {
       return []
     }
@@ -86,7 +221,6 @@ export default function Home() {
 
         const incompleteDomainRegex =
           /@$|@i$|@im$|@imi$|@imic$|@imicr$|@imicro$|@imicro\.$|@imicro\.c$|@imicro\.co$|@imicro\.com$|@imicro\.com\.$|@imicro\.com\.b$/
-
         if (ppoe.match(incompleteDomainRegex)) {
           ppoe = ppoe.replace(incompleteDomainRegex, "@imicro.com.br")
         }
@@ -141,6 +275,8 @@ export default function Home() {
           rxMediaValue,
           isAllZeroSignal,
           isThirdFourthZeroSignal,
+          hasZeroSignal: false,
+          hasThirdFourthZero: false,
         })
       }
       i += 2
@@ -150,62 +286,21 @@ export default function Home() {
       }
     }
 
-    return clientsData.sort(sortClients)
+    return clientsData.sort((a, b) => a.rxMediaValue - b.rxMediaValue)
   }
 
-  const openProcessModal = () => {
+  const processInitialData = (): ClientData[] => {
     if (!inputText) {
-      toast({
-        title: "Erro",
-        description: "Por favor, carregue um arquivo TXT primeiro.",
-        variant: "destructive",
-      })
-      return
+      return []
     }
 
-    // Process initial data and save to memory
-    const initialData = processInitialData()
+    const format = detectFileFormat(inputText)
 
-    if (initialData.length === 0) {
-      toast({
-        title: "Erro",
-        description: "Não foi possível processar os dados do arquivo.",
-        variant: "destructive",
-      })
-      return
+    if (format === "topsapp") {
+      return parseTopsappFormat(inputText)
+    } else {
+      return parseOriginalFormat()
     }
-
-    // Save processed data to memory
-    setProcessedInitialData(initialData)
-
-    // Generate initial organized output
-    const initialOutput: string[] = []
-    initialData.forEach((client) => {
-      initialOutput.push(`CLIENTE: ${client.cliente}`)
-      initialOutput.push(`${client.ruaNumero}`)
-      initialOutput.push(`BAIRRO:${client.bairro}`)
-      initialOutput.push(`REFERENCIA:${client.referencia}`)
-      initialOutput.push(``)
-      initialOutput.push(`PPOE: ${client.ppoe}`)
-      initialOutput.push(`COD/SERVIÇO:${client.codServico}`)
-      initialOutput.push(`SINAL HST: ${client.sinalHst}`)
-      initialOutput.push(``)
-      initialOutput.push(`--------------------------------------`)
-    })
-
-    setOutputText(initialOutput.join("\n"))
-
-    // Show minimal success notification with check icon
-    toast({
-      description: (
-        <div className="flex items-center gap-2">
-          <Check className="w-5 h-5 text-green-500" />
-          <span>Salvo na memória</span>
-        </div>
-      ),
-    })
-
-    setIsModalOpen(true)
   }
 
   const processCompleteData = () => {
@@ -227,26 +322,33 @@ export default function Home() {
       return
     }
 
-    // Parse the status data
     const statusLines = statusText.split("\n")
     const statusMap = new Map<string, string>()
 
     statusLines.forEach((line) => {
       const trimmedLine = line.trim()
-      if (trimmedLine.includes("LINK LOSS") || trimmedLine.includes("ON LINE") || trimmedLine.includes("OFF LINE")) {
+      if (
+        trimmedLine.includes("LINK LOSS") ||
+        trimmedLine.includes("ON LINE") ||
+        trimmedLine.includes("OFF LINE") ||
+        trimmedLine.includes("DYINGGASP")
+      ) {
         const parts = trimmedLine.split(/\s+/)
         let status = ""
         let ppoe = ""
 
         if (trimmedLine.includes("LINK LOSS")) {
           status = "LINK LOSS"
-          ppoe = parts[2] // PPOE email
+          ppoe = parts[2]
         } else if (trimmedLine.includes("OFF LINE")) {
           status = "OFF LINE"
-          ppoe = parts[2] // PPOE email
+          ppoe = parts[2]
         } else if (trimmedLine.includes("ON LINE")) {
           status = "ON LINE"
-          ppoe = parts[2] // PPOE email
+          ppoe = parts[2]
+        } else if (trimmedLine.includes("DYINGGASP")) {
+          status = "DYINGGASP"
+          ppoe = parts[2]
         }
 
         if (ppoe) {
@@ -255,50 +357,42 @@ export default function Home() {
       }
     })
 
-    // Process each client from saved data and update signals based on status
     const processedClients = processedInitialData.map((client) => {
       const status = statusMap.get(client.ppoe)
       let updatedSinalHst = client.sinalHst
 
-      if (status === "LINK LOSS" || status === "OFF LINE") {
-        // Keep first two values, set last two to 0,00
+      if (status === "LINK LOSS" || status === "OFF LINE" || status === "DYINGGASP") {
         const sinalParts = client.sinalHst.split("|")
         if (sinalParts.length >= 4) {
           updatedSinalHst = `${sinalParts[0]}|${sinalParts[1]}|0,00|0,00`
         }
       }
-      // If ON LINE, keep original signal
 
       return {
         ...client,
         sinalHst: updatedSinalHst,
-        hasZeroSignal: updatedSinalHst.includes("|0,00|0,00"),
+        rxMediaValue: parseSignalValue(updatedSinalHst.split("|")[0] || "0"),
+        hasZeroSignal: updatedSinalHst === "0,00|0,00|0,00|0,00",
+        hasThirdFourthZero: updatedSinalHst.endsWith("|0,00|0,00") && !updatedSinalHst.startsWith("0,00|0,00"),
       }
     })
 
-    // Sort clients: zero signals first, then by RX Media value
-    processedClients.sort((a, b) => {
-      if (a.hasZeroSignal && !b.hasZeroSignal) return -1
-      if (!a.hasZeroSignal && b.hasZeroSignal) return 1
+    processedClients.sort((a, b) => a.rxMediaValue - b.rxMediaValue)
 
-      // If both have same zero signal status, sort by RX Media value
-      const aRxMedia = parseSignalValue(a.sinalHst.split("|")[0] || "0")
-      const bRxMedia = parseSignalValue(b.sinalHst.split("|")[0] || "0")
-      return aRxMedia - bRxMedia
-    })
-
-    // Generate final output with status comparison applied
     const finalOutput: string[] = []
-    processedClients.forEach((client) => {
+    processedClients.forEach((client, index) => {
       finalOutput.push(`CLIENTE: ${client.cliente}`)
-      finalOutput.push(`${client.ruaNumero}`)
+      finalOutput.push(client.ruaNumero)
       finalOutput.push(`BAIRRO:${client.bairro}`)
-      finalOutput.push(`REFERENCIA:${client.referencia}`)
+      if (client.referencia && client.referencia.trim() !== "") {
+        finalOutput.push(`REFERENCIA:${client.referencia}`)
+      } else {
+        finalOutput.push(`REFERENCIA:`)
+      }
       finalOutput.push(``)
       finalOutput.push(`PPOE: ${client.ppoe}`)
       finalOutput.push(`COD/SERVIÇO:${client.codServico}`)
       finalOutput.push(`SINAL HST: ${client.sinalHst}`)
-      finalOutput.push(``)
       finalOutput.push(`--------------------------------------`)
     })
 
@@ -310,6 +404,60 @@ export default function Home() {
       title: "Comparação concluída",
       description: "Os dados foram processados com a comparação de status aplicada.",
     })
+  }
+
+  const openProcessModal = () => {
+    if (!inputText) {
+      toast({
+        title: "Erro",
+        description: "Por favor, carregue um arquivo TXT primeiro.",
+        variant: "destructive",
+      })
+      return
+    }
+
+    const initialData = processInitialData()
+
+    if (initialData.length === 0) {
+      toast({
+        title: "Erro",
+        description: "Não foi possível processar os dados do arquivo.",
+        variant: "destructive",
+      })
+      return
+    }
+
+    setProcessedInitialData(initialData)
+
+    const initialOutput: string[] = []
+    initialData.forEach((client) => {
+      initialOutput.push(`CLIENTE: ${client.cliente}`)
+      initialOutput.push(client.ruaNumero)
+      initialOutput.push(`BAIRRO:${client.bairro}`)
+      if (client.referencia && client.referencia.trim() !== "") {
+        initialOutput.push(`REFERENCIA:${client.referencia}`)
+      } else {
+        initialOutput.push(`REFERENCIA:`)
+      }
+      initialOutput.push(``)
+      initialOutput.push(`PPOE: ${client.ppoe}`)
+      initialOutput.push(`COD/SERVIÇO:${client.codServico}`)
+      initialOutput.push(`SINAL HST: ${client.sinalHst}`)
+      initialOutput.push(`--------------------------------------`)
+    })
+
+    setOutputText(initialOutput.join("\n"))
+
+    toast({
+      description: (
+        <div className="flex items-center gap-2">
+          <Check className="w-5 h-5 text-green-500" />
+          <span>Salvo na memória</span>
+        </div>
+      ),
+    })
+
+    setIsModalOpen(true)
   }
 
   const downloadOutput = () => {
@@ -337,7 +485,7 @@ export default function Home() {
       <Card className="w-full max-w-5xl rounded-xl border border-white/20 bg-white/10 shadow-2xl backdrop-blur-lg">
         <CardHeader className="flex flex-col items-center gap-4">
           <Image
-            src="/imicro-telecom.png"
+            src="/imicro-telecom-new.png"
             alt="Imicro Telecom Logo"
             width={200}
             height={60}
@@ -381,7 +529,7 @@ export default function Home() {
               <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl">
                 <DialogHeader>
                   <DialogTitle className="text-white text-xl font-semibold">
-                    Cole a lista de status (LINK LOSS/ON LINE)
+                    Cole a lista de status (LINK LOSS/ON LINE/OFF LINE/DYINGGASP)
                   </DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4">
@@ -389,7 +537,7 @@ export default function Home() {
                     value={statusText}
                     onChange={(e) => setStatusText(e.target.value)}
                     rows={15}
-                    placeholder="Cole aqui a lista com status LINK LOSS/ON LINE/OFF LINE e PPOEs para comparação..."
+                    placeholder="Cole aqui a lista com status LINK LOSS/ON LINE/OFF LINE/DYINGGASP e PPOEs para comparação..."
                     className="w-full font-mono text-sm bg-white/10 border border-white/30 text-white placeholder:text-white/60 focus:border-white/50 focus:ring-white/30"
                   />
                   <div className="flex justify-end gap-4">
